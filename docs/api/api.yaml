@@ -1588,7 +1588,6 @@ components:
           nullable: true
         target_uuid:
           description: "If the element itself has a page reference, e.g. clickable heading in the topic box, then the uuid of the target page should be recorded."
-          nullable: true
           allOf:
             - $ref: "#/components/schemas/UUID"
         items:
@@ -1615,7 +1614,6 @@ components:
                 nullable: true
               target_uuid:
                 description: "The vivi-page-uuid of the linked page."
-                nullable: true
                 allOf:
                   - $ref: "#/components/schemas/UUID"
               display_mode:
