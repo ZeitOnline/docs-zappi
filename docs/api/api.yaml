@@ -602,6 +602,7 @@ paths:
           content:
             application/json:
               schema:
+                type: object
                 properties:
                   total_hits:
                     type: integer
@@ -809,6 +810,7 @@ paths:
           content:
             application/json:
               schema:
+                type: array
                 items:
                   $ref: "#/components/schemas/summaries"
         "500":
@@ -1877,6 +1879,7 @@ components:
           example: "25. Januar 2024"
 
     CenterpageElement:
+      type: object
       required:
         - type
       properties:
@@ -2246,9 +2249,13 @@ components:
             items:
               type: array
             topiclinks:
+              type: object
               nullable: true
-              items:
-                $ref: "#/components/schemas/CenterpageAreaTopicLink"
+              properties:
+                items:
+                  type: array
+                  items:
+                    $ref: "#/components/schemas/CenterpageAreaTopicLink"
             readmore:
               type: string
               nullable: true
@@ -2362,6 +2369,7 @@ components:
                   $ref: "#/components/schemas/CustomClickParameter"
 
     CenterpageAdplace:
+      type: object
       description: "Placeholder for advertisement"
       required:
         - device
@@ -2381,6 +2389,7 @@ components:
             - mobile
 
     CenterpageHeader:
+      type: object
       description: "Header for native centerpages"
       required:
         - type
@@ -2401,6 +2410,7 @@ components:
           nullable: true
 
     CenterpageMarkup:
+      type: object
       description: "A list of text"
       required:
         - type
@@ -2418,6 +2428,7 @@ components:
           type: string
 
     CenterpageExtra:
+      type: object
       description: "CPExtra: additional content block for centerpages that can contain anything"
       required:
         - type
@@ -2599,6 +2610,7 @@ components:
             $ref: "#/components/schemas/PodcastMetadataDistributionChannel"
 
     TabBase:
+      type: object
       required:
         - id
         - title
@@ -2709,6 +2721,7 @@ components:
                 $ref: "#/components/schemas/MenuSection"
 
     MenuBase:
+      type: object
       required:
         - id
         - title
@@ -2771,6 +2784,7 @@ components:
                 $ref: "#/components/schemas/MenuSection"
 
     MenuSection:
+      type: object
       properties:
         id:
           type: string
@@ -2808,6 +2822,7 @@ components:
                 menu-item-tab-start: "#/components/schemas/MenuItemTabStart"
 
     MenuItemBase:
+      type: object
       required:
         - id
         - title
@@ -2985,6 +3000,7 @@ components:
             on the abovementioned object.
 
     UserInfo:
+      type: object
       properties:
         ssoid:
           type: integer
