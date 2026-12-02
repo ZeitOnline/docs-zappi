@@ -1511,6 +1511,8 @@ components:
       properties:
         page:
           $ref: "#/components/schemas/TrackingEntityPage"
+        elements:
+          $ref: "#/components/schemas/TrackingEntityElements"
         teaser:
           $ref: "#/components/schemas/TrackingEntityTeaser"
         audio:
@@ -1562,6 +1564,64 @@ components:
             - paid
         entitlements:
           $ref: "#/components/schemas/ContentEntitlements"
+
+    TrackingEntityElements:
+      type: object
+      required:
+        - name
+        - type
+        - position
+      properties:
+        name:
+          type: string
+          description: "The name of the respective element. The title/heading or, if not available, the technical designation of the element."
+          nullable: true
+        type:
+          type: string
+          description: "Unique and descriptive type of the element."
+          nullable: true
+        position:
+          type: integer
+          description: "The position on page in relation to 'total_positions_on_page' property."
+          nullable: true
+        target_url:
+          type: string
+          description: "If the element itself has a page reference, e.g. clickable heading in the topic box, then the URL of the target page should be recorded."
+          nullable: true
+        target_uuid:
+          description: "If the element itself has a page reference, e.g. clickable heading in the topic box, then the uuid of the target page should be recorded."
+          allOf:
+            - $ref: "#/components/schemas/UUID"
+        items:
+          type: array
+          nullable: true
+          items:
+            type: object
+            properties:
+              item_name:
+                type: string
+                description: "Title or technical name for this item in the element."
+                nullable: true
+              item_layout:
+                type: string
+                description: "The layout of this item in the element"
+                nullable: true
+              position:
+                type: integer
+                description: "The position of that item in a element, starting at 1"
+                nullable: true
+              target_url:
+                type: string
+                description: "The url of the linked page in this item."
+                nullable: true
+              target_uuid:
+                description: "The vivi-page-uuid of the linked page."
+                allOf:
+                  - $ref: "#/components/schemas/UUID"
+              display_mode:
+                type: string
+                description: "Describes the mode in which the item is displayed, such as video."
+                nullable: true
 
     TrackingEntityTeaser:
       type: object
