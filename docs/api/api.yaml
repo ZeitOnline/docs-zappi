@@ -844,6 +844,52 @@ paths:
         "503":
           description: "Service unavailable"
 
+  /wally/render:
+    get:
+      operationId: renderWallyElement
+      description: >-
+        Get a wally element (a card, gate, footerbar, …) or a carousel with
+        its elements, as configured in wally. Served by wally's gateway, which
+        validates the query; cached for 60 seconds.
+      tags:
+        - wally
+      parameters:
+        - name: id
+          description: id of the element or carousel
+          required: true
+          in: query
+          schema:
+            type: string
+            pattern: "^[-\\w]+$"
+          example: sys_gate_video_iap
+        - name: version
+          description: version of the element
+          required: false
+          in: query
+          schema:
+            type: string
+            pattern: "^[0-9]+$"
+          example: "2"
+      responses:
+        "200":
+          description: the element or carousel
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: "#/components/schemas/wallyCarousel"
+                  - $ref: "#/components/schemas/wallyElement"
+        "400":
+          description: "Bad request (no or an invalid id or version)"
+        "404":
+          description: "Element not found"
+        "500":
+          description: "Internal server error"
+        "502":
+          description: "Bad gateway"
+        "503":
+          description: "Service unavailable"
+
   /iap/receipts/{platform}:
     post:
       parameters:
@@ -3176,6 +3222,83 @@ components:
           type: string
           example: 2024-03-09T07:48:39.27587+00:00
 
+    wallyElement:
+      description: an element configured in wally
+      type: object
+      required:
+        - id
+        - type
+        - content
+      properties:
+        id:
+          type: string
+          example: sys_gate_video_iap
+        title:
+          type: string
+          nullable: true
+          example: "Diese Newsletter machen sicher Lust auf mehr!"
+        type:
+          type: string
+          example: gate
+        version:
+          type: integer
+          example: 2
+        content:
+          description: the element's content, depending on its type
+          type: object
+          example:
+            title: Die Headline kann aber auch zweizeilig sein.
+            text: Dann muss aber auch die Subline nicht länger als 2 Zeilen sein
+            image:
+              src: "https://img.zeit.de/abo/images/spiele.jpg"
+              srcRetina: "https://img.zeit.de/abo/images/spiele.jpg"
+            button:
+              variant: secondary
+              url: https://www.zeit.de
+              label: Secondary
+              offerId: 2042048
+        created:
+          type: string
+          format: date-time
+          example: "2024-10-08T13:48:11.431666+00:00"
+        modified:
+          type: string
+          format: date-time
+          example: "2024-10-08T13:48:11.431666+00:00"
+        modified_by:
+          type: string
+          nullable: true
+          example: "Waltraud Musterwally"
+
+    wallyCarousel:
+      description: a carousel configured in wally, with its elements
+      type: object
+      required:
+        - id
+        - title
+        - type
+        - elements
+      properties:
+        id:
+          type: string
+          example: carousel_1
+        title:
+          type: string
+          example: "Hier sind unsere neuen Newsletter, greifen Sie zu!"
+        type:
+          type: string
+          example: carousel
+        content:
+          description: carousel-level content, e.g. `config.fullscreenMobile`
+          type: object
+          example:
+            config:
+              fullscreenMobile: true
+        elements:
+          type: array
+          items:
+            $ref: "#/components/schemas/wallyElement"
+
   securitySchemes:
     default:
       type: http
@@ -3198,3 +3321,7 @@ tags:
     description: API to share articles
     externalDocs:
       url: https://docs.zeit.de/freebies/
+  - name: wally
+    description: API for the elements and carousels configured in wally
+    externalDocs:
+      url: https://docs.zeit.de/wally/
