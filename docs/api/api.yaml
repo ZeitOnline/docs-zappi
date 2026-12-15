@@ -151,6 +151,8 @@ paths:
           description: "Internal server error"
         "502":
           description: "Internal server error"
+        "504":
+          description: "Gateway timeout"
         "503":
           description: "Service unavailable"
     post:
@@ -195,6 +197,8 @@ paths:
           description: "Internal server error"
         "502":
           description: "Bad gateway"
+        "504":
+          description: "Gateway timeout"
         "503":
           description: "Service unavailable"
     delete:
@@ -232,6 +236,8 @@ paths:
           description: "Internal server error"
         "502":
           description: "Bad gateway"
+        "504":
+          description: "Gateway timeout"
         "503":
           description: "Service unavailable"
 
@@ -274,6 +280,8 @@ paths:
           description: "Internal server error"
         "502":
           description: "Bad gateway"
+        "504":
+          description: "Gateway timeout"
         "503":
           description: "Service unavailable"
 
@@ -364,6 +372,8 @@ paths:
           description: "Internal server error"
         "502":
           description: "Bad gateway"
+        "504":
+          description: "Gateway timeout"
         "503":
           description: "Service unavailable"
 
@@ -415,6 +425,8 @@ paths:
           description: "Forbidden"
         "502":
           description: "Bad gateway"
+        "504":
+          description: "Gateway timeout"
         "503":
           description: "Service unavailable"
 
@@ -440,6 +452,8 @@ paths:
           description: "Forbidden"
         "502":
           description: "Bad gateway"
+        "504":
+          description: "Gateway timeout"
         "503":
           description: "Service unavailable"
 
@@ -659,6 +673,8 @@ paths:
           description: "Internal server error"
         "502":
           description: "Bad gateway"
+        "504":
+          description: "Gateway timeout"
         "503":
           description: "Service unavailable"
     post:
@@ -699,6 +715,8 @@ paths:
           description: "Internal server error"
         "502":
           description: "Bad gateway"
+        "504":
+          description: "Gateway timeout"
         "503":
           description: "Service unavailable"
 
@@ -738,6 +756,8 @@ paths:
           description: "Internal server error"
         "502":
           description: "Bad gateway"
+        "504":
+          description: "Gateway timeout"
         "503":
           description: "Service unavailable"
 
@@ -787,6 +807,8 @@ paths:
           description: "Internal server error"
         "502":
           description: "Bad gateway"
+        "504":
+          description: "Gateway timeout"
         "503":
           description: "Service unavailable"
 
@@ -817,6 +839,8 @@ paths:
           description: "Internal server error"
         "502":
           description: "Bad gateway"
+        "504":
+          description: "Gateway timeout"
         "503":
           description: "Service unavailable"
 
@@ -841,6 +865,8 @@ paths:
           description: "Internal server error"
         "502":
           description: "Bad gateway"
+        "504":
+          description: "Gateway timeout"
         "503":
           description: "Service unavailable"
 
@@ -1153,6 +1179,10 @@ paths:
           description: "Something was wrong with the request. Check the body for error messages."
         "401":
           description: "The user is not logged in"
+        "502":
+          description: "Entitlements service failed"
+        "504":
+          description: "Gateway timeout"
 
 components:
   requestBodies:
