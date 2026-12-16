@@ -2457,6 +2457,8 @@ components:
               properties:
                 customClickParameter:
                   $ref: "#/components/schemas/CustomClickParameter"
+            trackingEntities:
+              $ref: "#/components/schemas/TrackingEntities"
 
     CenterpageAdplace:
       type: object
